@@ -272,6 +272,9 @@
         @endforeach
     </section>
 
+    {{-- Program NILAM: why ASUH helps with the school reading record --}}
+    <x-nilam-section class="pt-14" :books="$catalogOpen && $stats['books'] >= LandingController::MIN_BOOKS_SHOWN ? $stats['books'] : null" />
+
     {{-- The animated videos, included in the yearly subscription --}}
     @if ($videoCount > 0)
         <section id="video" class="mt-14 scroll-mt-4 bg-plum py-14 text-white" aria-labelledby="videos-heading">
@@ -460,6 +463,7 @@
                 <p class="mt-3 text-white/90">
                     {!! __('Cuba ASUH Digital bersama murid anda secara percuma selama :days melalui program pilot institusi.', ['days' => '<strong class="text-kuning">'.e(__(':count hari', ['count' => $pilotDays])).'</strong>']) !!}
                 </p>
+                <p class="mt-2 text-white/90">{{ __('Sokong Program NILAM sekolah: murid membaca e-book Islamik dengan kod kelas, dan guru nampak siapa membaca apa.') }}</p>
             </div>
             @if ($pilotUrl)
                 <a href="{{ $pilotUrl }}" class="btn-utama shrink-0">{{ __('Mohon pilot percuma') }}</a>

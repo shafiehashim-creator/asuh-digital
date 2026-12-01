@@ -64,9 +64,10 @@ it('knows the school days and hours', function () use ($schoolHours) {
 });
 
 it('lets pupils in during school hours only', function () use ($schoolHours) {
+    // The licence dates are relative to today, so create it on the days tested.
+    $this->travelTo('2026-10-31 10:00:00'); // Saturday
     $pupil = schoolPupil($schoolHours);
 
-    $this->travelTo('2026-10-31 10:00:00'); // Saturday
     $this->post('/kelas', ['code' => 'AB7K2Q']);
     $this->get('/kelas/pilih')->assertSee('dibuka pada waktu sekolah sahaja')->assertSee('Isnin–Jumaat')
         ->assertSee('Minta ibu atau ayah langgan')->assertDontSee('Tekan nama kamu');

@@ -123,3 +123,21 @@ it('can be installed on a phone and shows an app-style tab bar', function () {
         expect(public_path(ltrim($icon['src'], '/')))->toBeFile();
     }
 });
+
+it('tells parents the books suit the school NILAM reading programme', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Cikgu minta rekod NILAM, tapi buku di rumah dah habis dibaca?')
+        ->assertSee('e-Buku boleh direkod')
+        ->assertSee('ASUH Digital tidak bersekutu dengan KPM', false)
+        ->assertSee('Sokong Program NILAM sekolah', false);
+
+    $this->get('/bahasa/en');
+    $this->get('/')->assertSee('The teacher wants a NILAM reading record', false);
+
+    $this->get('/bahasa/ms');
+    $this->get(route('pass.show'))
+        ->assertOk()
+        ->assertSee('Boleh bacaan di ASUH direkod untuk NILAM sekolah?')
+        ->assertSee('Cikgu minta isi rekod NILAM setiap minggu', false);
+});
