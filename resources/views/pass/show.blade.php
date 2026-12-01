@@ -109,6 +109,7 @@
                 ['😩', __('“Bagi telefon sekejap, sedar-sedar dah sejam tengok YouTube.”')],
                 ['📚', __('“Nak cari bacaan Islamik yang anak betul-betul suka, susah. Yang ada pun cepat habis dibaca.”')],
                 ['💸', __('“Beli buku satu-satu, mahal. Lepas dua kali baca, anak dah tak pandang.”')],
+                ['📒', __('“Cikgu minta isi rekod NILAM setiap minggu. Buku di rumah dah habis dibaca, nak beli lagi pun mahal.”')],
             ] as [$icon, $quote])
                 <li class="flex items-start gap-3 {{ $card }} p-4">
                     <span class="grid size-10 shrink-0 place-items-center rounded-full bg-lavender text-xl" aria-hidden="true">{{ $icon }}</span>
@@ -384,6 +385,9 @@
             @foreach ($faq as $item)
                 <x-faq-item :question="$item['question']">{{ $item['answer'] }}</x-faq-item>
             @endforeach
+            <x-faq-item :question="__('Boleh bacaan di ASUH direkod untuk NILAM sekolah?')">
+                {{ __('Boleh. Dalam AINS NILAM, murid memilih jenis bahan “Buku / e-Buku”, kemudian menulis tajuk, ringkasan dan pengajaran. Setiap buku ASUH ada tajuk, penulis dan penerbit yang jelas, dan kuiz selepas membaca membantu anak faham ceritanya. Cara merekod ditetapkan oleh sekolah, jadi semak dengan guru NILAM anak anda.') }}
+            </x-faq-item>
             <x-faq-item :question="__('Bila Langganan Tahunan saya bermula?')">
                 @if ($passStartRule === PassStartRule::OnLaunch)
                     {{ __('Tempoh 12 bulan bermula pada tarikh platform ASUH Digital dilancarkan, jadi anda tidak kehilangan sebarang bulan.') }}
