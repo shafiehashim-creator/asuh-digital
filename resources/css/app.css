@@ -128,9 +128,18 @@ body.has-sticky-cta [data-whatsapp] {
     bottom: calc(9.5rem + env(safe-area-inset-bottom));
 }
 
+/* Room for the sticky price bar so the footer is not hidden under it. */
+body.has-sticky-cta {
+    padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+}
+
 @media (min-width: 64rem) {
     body.has-sticky-cta [data-whatsapp] {
         bottom: 5.5rem;
+    }
+
+    body.has-sticky-cta {
+        padding-bottom: 4.5rem;
     }
 }
 

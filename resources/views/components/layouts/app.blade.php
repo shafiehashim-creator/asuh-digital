@@ -116,27 +116,44 @@
             {{ $slot }}
         </main>
 
+        @php($footerLink = 'inline-flex min-h-11 items-center font-semibold hover:text-plum')
         <footer class="mt-10 border-t-2 border-ink/10 md:mt-16">
-            <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-ink/70 md:py-8">
-                <p class="hidden font-display text-base font-bold text-plum lg:block">Jom Jadi Baik!</p>
-                <nav aria-label="{{ __('Maklumat') }}" class="flex flex-wrap gap-x-4 md:my-2">
-                    <a href="{{ route('about') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Tentang kami') }}</a>
-                    <a href="{{ route('install') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Pasang app') }}</a>
-                    @if ($videosOpen)
-                        <a href="{{ route('videos.index') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Video animasi') }}</a>
-                    @endif
-                    <a href="{{ route('privacy') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Notis privasi') }}</a>
-                    <a href="{{ route('terms') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Terma dan syarat') }}</a>
-                    <a href="{{ route('refund') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Polisi bayaran balik') }}</a>
-                    <a href="{{ route('delivery') }}" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Polisi penghantaran') }}</a>
-                    @auth
-                        <form method="POST" action="{{ route('logout') }}" class="lg:hidden">
-                            @csrf
-                            <button type="submit" class="inline-flex min-h-11 items-center font-semibold hover:text-plum">{{ __('Log keluar') }}</button>
-                        </form>
-                    @endauth
-                </nav>
-                <p>&copy; {{ now()->year }} ASUH, Galeri Ilmu Media Group.</p>
+            <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-ink/70">
+                <div class="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-[1.4fr_1fr_1fr]">
+                    <div class="col-span-2 md:col-span-1">
+                        <p class="font-display text-lg font-extrabold text-plum">ASUH Digital</p>
+                        <p class="font-display font-bold text-magenta">Jom Jadi Baik!</p>
+                        <p class="mt-1 max-w-xs">{{ __('E-book dan video animasi Islamik untuk anak 6–13 tahun.') }}</p>
+                    </div>
+                    <nav aria-label="{{ __('ASUH') }}">
+                        <p class="text-xs font-extrabold tracking-wide text-ink uppercase">{{ __('ASUH') }}</p>
+                        <ul class="mt-1">
+                            <li><a href="{{ route('about') }}" class="{{ $footerLink }}">{{ __('Tentang kami') }}</a></li>
+                            @if ($videosOpen)
+                                <li><a href="{{ route('videos.index') }}" class="{{ $footerLink }}">{{ __('Video animasi') }}</a></li>
+                            @endif
+                            <li><a href="{{ route('install') }}" class="{{ $footerLink }}">{{ __('Pasang app') }}</a></li>
+                            @auth
+                                <li class="lg:hidden">
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="{{ $footerLink }}">{{ __('Log keluar') }}</button>
+                                    </form>
+                                </li>
+                            @endauth
+                        </ul>
+                    </nav>
+                    <nav aria-label="{{ __('Polisi') }}">
+                        <p class="text-xs font-extrabold tracking-wide text-ink uppercase">{{ __('Polisi') }}</p>
+                        <ul class="mt-1">
+                            <li><a href="{{ route('privacy') }}" class="{{ $footerLink }}">{{ __('Notis privasi') }}</a></li>
+                            <li><a href="{{ route('terms') }}" class="{{ $footerLink }}">{{ __('Terma dan syarat') }}</a></li>
+                            <li><a href="{{ route('refund') }}" class="{{ $footerLink }}">{{ __('Bayaran balik') }}</a></li>
+                            <li><a href="{{ route('delivery') }}" class="{{ $footerLink }}">{{ __('Penghantaran') }}</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <p class="mt-6 border-t border-ink/10 pt-4 text-xs">&copy; {{ now()->year }} ASUH, Galeri Ilmu Media Group.</p>
             </div>
         </footer>
 
