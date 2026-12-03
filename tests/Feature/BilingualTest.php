@@ -116,7 +116,7 @@ it('has an English line for every text on the public pages', function () {
         'auth/login', 'auth/register', 'auth/forgot-password', 'auth/reset-password',
         'auth/verify-email', 'auth/confirm-password', 'auth/switch-account',
         'legal/privacy', 'legal/terms', 'legal/refund', 'legal/delivery',
-        'components/layouts/app', 'components/book-card', 'components/shelf-book', 'components/book-cover',
+        'components/layouts/app', 'components/book-card', 'components/book-cover',
         'components/catalog-preview-notice', 'components/slot-counter', 'components/brand-video', 'components/nilam-section',
         'components/video-player', 'components/locale-switch', 'mail/order-receipt',
         'videos/index', 'components/showcase-video', 'install', 'components/install-app', 'components/mobile-menu', 'components/monthly-option', 'mail/renewal-reminder', 'plus/show', 'components/campaign-bar', 'components/campaign-banner', 'components/plus-waitlist', 'mail/plus-now-open', 'components/section-label',

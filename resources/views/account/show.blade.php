@@ -126,11 +126,7 @@
                     @endforeach
                 </ul>
             @elseif ($recentBooks->isNotEmpty())
-                <div class="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-4">
-                    @foreach ($recentBooks as $book)
-                        <x-shelf-book :book="$book" />
-                    @endforeach
-                </div>
+                <x-bookshelf :books="$recentBooks" class="mt-4" />
             @else
                 <p class="mt-2 text-ink/80">
                     {{ $canReadAll ? 'Belum ada buku yang dibaca. Masuk Mod Anak atau pilih buku pertama dalam katalog.' : 'Buku yang dibaca akan dipaparkan di sini.' }}

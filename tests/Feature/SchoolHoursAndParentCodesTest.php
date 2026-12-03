@@ -79,8 +79,9 @@ it('lets pupils in during school hours only', function () use ($schoolHours) {
 });
 
 it('sends a reading pupil back to the code page when school ends', function () use ($schoolHours) {
-    $pupil = schoolPupil($schoolHours);
+    // The licence dates are relative to today, so create it on the day tested.
     $this->travelTo('2026-11-02 17:50:00');
+    $pupil = schoolPupil($schoolHours);
     $this->post('/kelas', ['code' => 'AB7K2Q']);
     $this->post("/kelas/pilih/{$pupil->id}");
 

@@ -1,9 +1,11 @@
 <?php
 
 use App\Models\Book;
+use App\Models\Child;
 use App\Models\Entitlement;
 use App\Models\Order;
 use App\Models\Pass;
+use App\Models\ReadingSession;
 use App\Models\Setting;
 use App\Models\User;
 
@@ -90,4 +92,23 @@ it('leaves unpublished books off the shelf', function () {
         ->assertOk()
         ->assertDontSee('Draf Belum Terbit')
         ->assertSee('Rak anda masih kosong.');
+});
+
+it('stands the books on a wooden shelf with how far the children have read', function () {
+    Setting::set('catalog_open', true);
+    $reader = shelfPassHolder();
+    $younger = Child::factory()->for($reader)->create();
+    $older = Child::factory()->for($reader)->create(['age_group' => $younger->age_group]);
+    // 12 pages: one child stopped at page 3, the other at page 9, so the shelf shows the furthest.
+    $book = Book::factory()->published()->withFile()->create(['title' => 'Kisah Semut', 'age_group' => $younger->age_group]);
+    $book->recordReader($reader);
+    ReadingSession::query()->create(['child_id' => $younger->id, 'book_id' => $book->id, 'read_on' => today(), 'minutes' => 5, 'last_page' => 3]);
+    ReadingSession::query()->create(['child_id' => $older->id, 'book_id' => $book->id, 'read_on' => today(), 'minutes' => 5, 'last_page' => 9]);
+
+    $this->actingAs($reader)->get('/akaun/rak')
+        ->assertOk()
+        ->assertSee('Kisah Semut')
+        ->assertSee('75% dibaca')
+        ->assertDontSee('25% dibaca')
+        ->assertSee(route('reader.show', $book), false);
 });
