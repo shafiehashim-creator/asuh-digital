@@ -61,6 +61,7 @@ class AccountController extends Controller
         return $this->page('account.shelf', $user, [
             'recentBooks' => $this->recentBooks($user, 12),
             'ownedBooks' => $this->ownedBooks($user),
+            'progress' => $this->progress->furthestRead($user->children()->get()),
         ]);
     }
 

@@ -89,6 +89,26 @@ class FamilyProgress
             ->values();
     }
 
+    /**
+     * How far the family got in each book: the furthest any child read, as a
+     * percent, for the bars on the bookshelf.
+     *
+     * @param  Collection<int, Child>  $children
+     * @return array<int, int> book id => percent
+     */
+    public function furthestRead(Collection $children, int $perChild = 50): array
+    {
+        $furthest = [];
+        foreach ($this->continueReading($children, $perChild * max(1, $children->count())) as $item) {
+            if ($item['percent'] !== null) {
+                $id = $item['book']->id;
+                $furthest[$id] = max($furthest[$id] ?? 0, $item['percent']);
+            }
+        }
+
+        return $furthest;
+    }
+
     private function percent(Book $book, int $page): ?int
     {
         $file = $book->readableFile();

@@ -1,36 +1,33 @@
 <x-layouts.account title="Rak buku saya" heading="Rak buku saya" intro="Buku yang dibaca keluarga dan buku yang dibeli." :$activePass :$pendingPass :$shelfOpen :$plusUpgradePrice>
-    <section aria-labelledby="shelf-heading" class="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_4px_0_var(--color-ink)]">
+    <div class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="shelf-heading" class="sr-only">Rak buku saya</h2>
-            <a href="{{ route('catalog.index') }}" class="pautan text-sm">{{ $canReadAll ? 'Pilih buku lain dalam katalog' : 'Lihat katalog' }}</a>
+            @if ($canReadAll)
+                <p class="text-ink/80">Langganan anda membuka <strong>semua buku</strong> dalam katalog.</p>
+            @endif
+            <a href="{{ route('catalog.index') }}" class="btn-gelap">{{ $canReadAll ? 'Pilih buku lain' : 'Lihat katalog' }}</a>
         </div>
 
-        @if ($canReadAll)
-            <p class="mt-2 text-ink/80">Langganan Tahunan anda membuka <strong>semua buku</strong> dalam katalog.</p>
-        @endif
-
         @if ($recentBooks->isNotEmpty())
-            <h3 class="mt-5 font-display font-bold">Sambung membaca</h3>
-            <div class="mt-3 grid grid-cols-3 gap-4 sm:grid-cols-6">
-                @foreach ($recentBooks as $book)
-                    <x-shelf-book :book="$book" />
-                @endforeach
-            </div>
+            <section aria-labelledby="recent-heading">
+                <h2 id="recent-heading" class="mb-3 font-display text-xl font-bold text-plum">📖 Sambung membaca</h2>
+                <x-bookshelf :books="$recentBooks" :$progress />
+            </section>
         @endif
 
         @if ($ownedBooks->isNotEmpty())
-            <h3 class="mt-5 font-display font-bold">Buku yang dibeli</h3>
-            <div class="mt-3 grid grid-cols-3 gap-4 sm:grid-cols-6">
-                @foreach ($ownedBooks as $book)
-                    <x-shelf-book :book="$book" />
-                @endforeach
-            </div>
+            <section aria-labelledby="owned-heading">
+                <h2 id="owned-heading" class="mb-3 font-display text-xl font-bold text-plum">🛍️ Buku yang dibeli</h2>
+                <x-bookshelf :books="$ownedBooks" :$progress />
+            </section>
         @endif
 
         @if ($recentBooks->isEmpty() && $ownedBooks->isEmpty())
-            <p class="mt-2 text-ink/80">
-                {{ $canReadAll ? 'Belum ada buku yang dibuka. Pilih buku pertama untuk anak anda dalam katalog.' : 'Rak anda masih kosong. Buku yang dibeli atau dibaca akan dipaparkan di sini.' }}
-            </p>
+            <div class="rounded-3xl border-2 border-dashed border-ink/30 bg-white p-8 text-center">
+                <p class="text-4xl" aria-hidden="true">📚</p>
+                <p class="mt-2 text-ink/80">
+                    {{ $canReadAll ? 'Rak masih kosong. Pilih buku pertama untuk anak anda dalam katalog.' : 'Rak anda masih kosong. Buku yang dibeli atau dibaca akan dipaparkan di sini.' }}
+                </p>
+            </div>
         @endif
-    </section>
+    </div>
 </x-layouts.account>
